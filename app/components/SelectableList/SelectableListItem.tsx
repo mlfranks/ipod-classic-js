@@ -48,7 +48,7 @@ const Container = styled.div<{ $isActive?: boolean }>`
       ${Label}, ${Sublabel} {
         color: white;
       }
-      background: linear-gradient(rgb(60, 184, 255) 0%, rgb(52, 122, 181) 100%);
+      background: linear-gradient(var(--highlight-top) 0%, var(--highlight-bottom) 100%);
     `};
 `;
 

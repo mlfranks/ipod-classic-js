@@ -14,6 +14,11 @@ import {
   setArtistSortMode,
 } from "@/utils/artistSort";
 import {
+  HighlightColor,
+  getHighlightColor,
+  setHighlightColor,
+} from "@/utils/highlightColor";
+import {
   useAudioPlayer,
   useMusicKit,
   useSettings,
@@ -28,6 +33,11 @@ const ARTIST_SORT: readonly ArtistSortMode[] = ["default", "alphabetical"];
 
 const getArtistSortLabel = (mode: ArtistSortMode) =>
   mode.charAt(0).toUpperCase() + mode.slice(1);
+
+const HIGHLIGHT_COLORS: readonly HighlightColor[] = ["blue", "red", "green"];
+
+const getHighlightLabel = (color: HighlightColor) =>
+  color.charAt(0).toUpperCase() + color.slice(1);
 
 const SERVICE_LABELS = {
   apple: "Apple Music",
@@ -116,6 +126,44 @@ const _SettingsView = () => {
         },
       })),
     [artistSort, queryClient]
+  );
+
+  const [highlightColor, setHighlightColorState] = useState<HighlightColor>(
+    () => {
+      const initial = getHighlightColor();
+      setHighlightColor(initial);
+      return initial;
+    }
+  );
+
+  const highlightColorOptions: SelectableListOption[] = useMemo(
+    () =>
+      HIGHLIGHT_COLORS.map((color) => ({
+        type: "action",
+        isSelected: highlightColor === color,
+        label: formatCurrentLabel(
+          getHighlightLabel(color),
+          highlightColor === color
+        ),
+        onSelect: () => {
+          setHighlightColor(color);
+          setHighlightColorState(color);
+        },
+      })),
+    [highlightColor]
+  );
+
+  // appearance preferences container - future options can be added alongside Highlight color.
+  const visualsOptions: SelectableListOption[] = useMemo(
+    () => [
+      {
+        type: "actionSheet",
+        label: "Highlight color",
+        listOptions: highlightColorOptions,
+        preview: SplitScreenPreview.Settings,
+      },
+    ],
+    [highlightColorOptions]
   );
 
   const serviceOptions: SelectableListOption[] = useMemo(
@@ -233,6 +281,12 @@ const _SettingsView = () => {
         label: "Device theme",
         listOptions: themeOptions,
         preview: SplitScreenPreview.Theme,
+      },
+	  {
+        type: "actionSheet",
+        label: "Visuals",
+        listOptions: visualsOptions,
+        preview: SplitScreenPreview.Settings,
       },
       {
         type: "actionSheet",

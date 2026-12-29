@@ -24,3 +24,18 @@ a {
     background: black;
   }
 }
+
+:root {
+  --highlight-top: rgb(60, 184, 255);
+  --highlight-bottom: rgb(52, 122, 181);
+}
+
+:root[data-highlight="red"] {
+  --highlight-top: #f05a5a;
+  --highlight-bottom: #b91c1c;
+}
+
+:root[data-highlight="green"] {
+  --highlight-top: #4ade80;
+  --highlight-bottom: #15803d;
+}
