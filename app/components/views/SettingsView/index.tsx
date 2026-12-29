@@ -1,10 +1,18 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
+// useState to watch localStorage to trigger re-render when Setting toggled
+import { useQueryClient } from "@tanstack/react-query";
+// clears cached Artist sort results when user toggles method in Settings
 
 import { defineView } from "@/components/views/defineView";
 import { getConditionalOption } from "@/components/SelectableList";
 import { SelectableListOption } from "@/components/SelectableList";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
+import {
+  ArtistSortMode,
+  getArtistSortMode,
+  setArtistSortMode,
+} from "@/utils/artistSort";
 import {
   useAudioPlayer,
   useMusicKit,
@@ -15,6 +23,11 @@ import {
 } from "@/hooks";
 
 const THEMES = ["silver", "black", "u2"] as const;
+
+const ARTIST_SORT: readonly ArtistSortMode[] = ["default", "alphabetical"];
+
+const getArtistSortLabel = (mode: ArtistSortMode) =>
+  mode.charAt(0).toUpperCase() + mode.slice(1);
 
 const SERVICE_LABELS = {
   apple: "Apple Music",
@@ -50,6 +63,7 @@ const _SettingsView = () => {
   const signInOptions = useSignInOptions();
   const { reset } = useAudioPlayer();
   const { showPopup } = useViewContext();
+  const queryClient = useQueryClient();
 
   const createResetHandler = useCallback(
     (handler: () => void | Promise<void>) => () => {
@@ -80,6 +94,28 @@ const _SettingsView = () => {
         onSelect: () => setDeviceTheme(theme),
       })),
     [deviceTheme, setDeviceTheme]
+  );
+
+  const [artistSort, setArtistSort] = useState<ArtistSortMode>(() =>
+    getArtistSortMode()
+  );
+
+  const artistSortOptions: SelectableListOption[] = useMemo(
+    () =>
+      ARTIST_SORT.map((mode) => ({
+        type: "action",
+        isSelected: artistSort === mode,
+        label: formatCurrentLabel(
+          getArtistSortLabel(mode),
+          artistSort === mode
+        ),
+        onSelect: () => {
+          setArtistSortMode(mode);
+          setArtistSort(mode);
+          queryClient.resetQueries();
+        },
+      })),
+    [artistSort, queryClient]
   );
 
   const serviceOptions: SelectableListOption[] = useMemo(
@@ -217,6 +253,11 @@ const _SettingsView = () => {
         ],
         preview: SplitScreenPreview.Settings,
       },
+      {
+        type: "actionSheet",
+        label: "Artist sort method",
+        listOptions: artistSortOptions,
+      },
       ...getConditionalOption(!!signInOptions, {
         type: "actionSheet",
         label: "Sign in",
@@ -236,6 +277,7 @@ const _SettingsView = () => {
       isOffline,
       serviceOptions,
       themeOptions,
+	  artistSortOptions,
       signInOptions,
       signOutOptions,
       shuffleMode,

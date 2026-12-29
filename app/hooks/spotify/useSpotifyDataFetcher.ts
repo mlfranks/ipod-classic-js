@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 
 import { useSpotifySDK } from "@/hooks";
+import { getArtistSortMode } from "@/utils/artistSort";
 import * as ConversionUtils from "@/utils/conversion";
 import { spotifyApi } from "@/utils/spotifyApi";
 
@@ -59,6 +60,57 @@ const useSpotifyDataFetcher = () => {
   const fetchArtists = useCallback(
     async ({ pageParam, limit }: MediaApi.PaginationParams) => {
       if (!accessToken) return;
+
+	  /**
+       * previously used cursor pagination and does not sort returned followed
+       * artists. If "alphabetical" is enabled, fetch all cursor pages up front 
+	   * (max 50 per request), sort client-side ignoring leading "The "
+       */
+      if (getArtistSortMode() === "alphabetical") {
+        if (pageParam && pageParam !== 0 && pageParam !== "0") {
+          return { data: [], nextPageParam: undefined };
+        }
+
+        const loadPage = async (after?: string): Promise<MediaApi.Artist[]> => {
+          const response: SpotifyApi.UsersFollowedArtistsResponse =
+            await spotifyApi<SpotifyApi.UsersFollowedArtistsResponse>({
+              endpoint: `me/following`,
+              params: {
+                type: "artist",
+                limit: 50,
+                after: safeParseAfter(after),
+              },
+              accessToken,
+              onTokenExpired: refreshAccessToken,
+            });
+
+          const pageItems =
+            response.artists?.items.map(
+              ConversionUtils.convertSpotifyArtistFull
+            ) ?? [];
+
+          const nextAfter = response.artists?.next
+            ? pageItems[pageItems.length - 1]?.id
+            : undefined;
+
+          if (!nextAfter) return pageItems;
+          return [...pageItems, ...(await loadPage(nextAfter))];
+        };
+
+        const allArtists = await loadPage();
+        const sortKey = (name: string) => name.replace(/^the\s+/i, "").trim();
+
+        allArtists.sort((a, b) =>
+          sortKey(a.name).localeCompare(sortKey(b.name), undefined, {
+            sensitivity: "base",
+          })
+        );
+
+        return {
+          data: allArtists,
+          nextPageParam: undefined,
+        };
+      }
 
       const cursor = typeof pageParam === "string" ? pageParam : undefined;
 
