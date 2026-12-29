@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useEffect } from "react";
 // useState to watch localStorage to trigger re-render when Setting toggled
+// useEffect to live update MENU text
 import { useQueryClient } from "@tanstack/react-query";
 // clears cached Artist sort results when user toggles method in Settings
 
@@ -18,6 +19,10 @@ import {
   getHighlightColor,
   setHighlightColor,
 } from "@/utils/highlightColor";
+import { 
+  MENU_LABEL_CHANGE_EVENT,
+  setMenuLabel,
+} from "@/utils/menuLabel";
 import {
   useAudioPlayer,
   useMusicKit,
@@ -25,6 +30,7 @@ import {
   useSignInOptions,
   useSpotifySDK,
   useViewContext,
+  useKeyboardInput,
 } from "@/hooks";
 
 const THEMES = ["silver", "black", "u2"] as const;
@@ -153,6 +159,22 @@ const _SettingsView = () => {
     [highlightColor]
   );
 
+  const {
+    value: menuLabelInput,
+    showKeyboard: showMenuLabelKeyboard,
+  } = useKeyboardInput({
+    onEnterPress: () => {
+      setMenuLabel(menuLabelInput);
+    },
+  });
+
+  useEffect(() => {
+    if (!menuLabelInput) return;
+    window.dispatchEvent(
+      new CustomEvent(MENU_LABEL_CHANGE_EVENT, { detail: menuLabelInput })
+    );
+  }, [menuLabelInput]);
+
   // appearance preferences container - future options can be added alongside Highlight color.
   const visualsOptions: SelectableListOption[] = useMemo(
     () => [
@@ -161,6 +183,11 @@ const _SettingsView = () => {
         label: "Highlight color",
         listOptions: highlightColorOptions,
         preview: SplitScreenPreview.Settings,
+      },
+      {
+        type: "action",
+        label: "Menu label",
+        onSelect: showMenuLabelKeyboard,
       },
     ],
     [highlightColorOptions]
