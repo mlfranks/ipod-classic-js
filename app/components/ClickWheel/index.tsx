@@ -1,4 +1,6 @@
-import React, { useCallback, useMemo, useRef } from "react";
+import React, { useCallback, useMemo, useRef, useEffect} from "react";
+// useEffect to run setHighlightColor inside a client that always mounts on startup
+import { getHighlightColor, setHighlightColor } from "@/utils/highlightColor";
 
 import styled, { css } from "styled-components";
 
@@ -114,6 +116,10 @@ const CENTER_BUTTON_SIZE = 90;
  */
 export const ClickWheel = () => {
   const { deviceTheme } = useSettings();
+
+  useEffect(() => {
+    setHighlightColor(getHighlightColor());
+  }, []);
 
   const iconColor = useMemo(
     () => getTheme(deviceTheme).clickwheel.button,
