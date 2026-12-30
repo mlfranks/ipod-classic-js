@@ -64,3 +64,29 @@ a {
 :root[data-color-scheme="dark"] img[src*="search_icon.svg"] {
   filter: invert(0.88) hue-rotate(180deg);
 }
+
+/* use SVG's silhouette as CSS mask over a gradient background to colour it */
+img[src*="play.svg"],
+img[src*="pause.svg"],
+img[src*="scrubber.svg"] {
+  background: linear-gradient(
+    var(--highlight-top, rgb(60, 184, 255)) 0%,
+    var(--highlight-bottom, rgb(52, 122, 181)) 100%
+  );
+  object-position: -9999px -9999px;
+}
+
+img[src*="scrubber.svg"] {
+  -webkit-mask: url("/ipod/scrubber.svg") center / contain no-repeat;
+  mask: url("/ipod/scrubber.svg") center / contain no-repeat;
+}
+
+img[src*="play.svg"] {
+  -webkit-mask: url("/ipod/play.svg") center / contain no-repeat;
+  mask: url("/ipod/play.svg") center / contain no-repeat;
+}
+
+img[src*="pause.svg"] {
+  -webkit-mask: url("/ipod/pause.svg") center / contain no-repeat;
+  mask: url("/ipod/pause.svg") center / contain no-repeat;
+}
