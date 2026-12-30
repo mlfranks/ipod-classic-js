@@ -10,8 +10,12 @@ const Container = styled.div`
   align-items: center;
   padding: 0 6px;
   height: 20px;
-  background: linear-gradient(180deg, #feffff 0%, #b1b6b9 100%);
-  border-bottom: 1px solid #7995a3;
+  background: linear-gradient(
+    180deg,
+    var(--header-bg-top) 0%,
+    var(--header-bg-bottom) 100%
+  );
+  border-bottom: 1px solid var(--header-border);
   min-width: 0;
 `;
 

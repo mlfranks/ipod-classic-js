@@ -49,7 +49,7 @@ export const ScreenContainer = styled.div`
   border: 4px solid black;
   border-radius: ${Unit.XS};
   overflow: hidden;
-  background: white;
+  background: var(--screen-bg);
   animation: fadeFromBlack 0.5s;
 
   @keyframes fadeFromBlack {

@@ -16,7 +16,7 @@ const Container = styled.div`
   flex-direction: column;
   inset: -28% -50% -38%;
   border: 1px solid #d3d3d3;
-  background: white;
+  background: var(--screen-bg);
   transform: rotateY(180deg);
 `;
 

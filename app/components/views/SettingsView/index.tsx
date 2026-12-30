@@ -10,6 +10,10 @@ import { SelectableListOption } from "@/components/SelectableList";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
 import {
+  ColorScheme,
+  getColorSchemeDisplayName,
+} from "@/utils/colorScheme";
+import {
   ArtistSortMode,
   getArtistSortMode,
   setArtistSortMode,
@@ -45,6 +49,8 @@ const HIGHLIGHT_COLORS: readonly HighlightColor[] = ["blue", "red", "green"];
 const getHighlightLabel = (color: HighlightColor) =>
   color.charAt(0).toUpperCase() + color.slice(1);
 
+const COLOR_SCHEMES: readonly ColorScheme[] = ["default", "dark"];
+
 const SERVICE_LABELS = {
   apple: "Apple Music",
   spotify: "Spotify",
@@ -67,6 +73,8 @@ const _SettingsView = () => {
     service,
     deviceTheme,
     setDeviceTheme,
+    colorScheme,
+    setColorScheme,
     shuffleMode,
     repeatMode,
     hapticsEnabled,
@@ -159,6 +167,22 @@ const _SettingsView = () => {
     [highlightColor]
   );
 
+  const colorSchemeOptions: SelectableListOption[] = useMemo(
+    () =>
+      COLOR_SCHEMES.map((mode) => ({
+        type: "action",
+        isSelected: colorScheme === mode,
+        label: formatCurrentLabel(
+          getColorSchemeDisplayName(mode),
+          colorScheme === mode
+        ),
+        onSelect: () => {
+          setColorScheme(mode);
+        },
+      })),
+    [colorScheme, setColorScheme]
+  );
+
   const {
     value: menuLabelInput,
     showKeyboard: showMenuLabelKeyboard,
@@ -178,6 +202,12 @@ const _SettingsView = () => {
   // appearance preferences container - future options can be added alongside Highlight color.
   const visualsOptions: SelectableListOption[] = useMemo(
     () => [
+	  {
+        type: "actionSheet",
+        label: "Color scheme",
+        listOptions: colorSchemeOptions,
+        preview: SplitScreenPreview.Settings,
+      },
       {
         type: "actionSheet",
         label: "Highlight color",

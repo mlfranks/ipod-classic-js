@@ -15,7 +15,7 @@ const Container = styled.div<ContainerProps>`
   position: absolute;
   height: 100%;
   width: 100%;
-  background: white;
+  background: var(--screen-bg);
   transition: all 0.35s;
   transform: ${(props) => props.$isHidden && "translateX(100%)"};
 `;

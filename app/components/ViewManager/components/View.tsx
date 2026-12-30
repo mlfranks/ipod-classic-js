@@ -17,7 +17,7 @@ export const Container = styled(motion.div)<ContainerProps>`
   bottom: 0;
   left: 0;
   right: 0;
-  background: white;
+  background: var(--screen-bg);
 `;
 
 interface ContentTransitionContainerProps {

@@ -12,7 +12,7 @@ const Container = styled.div<ContainerProps>`
   z-index: 0;
   position: relative;
   flex: 0 0 50%;
-  background: white;
+  background: var(--screen-bg);
   transition: all 0.35s;
 
   ${(props) =>

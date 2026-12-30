@@ -49,6 +49,7 @@ const OptionText = styled.h3`
   border: 3px solid #3e4249;
   border-radius: 12px;
   text-shadow: 0px 0px 1px #505050;
+  color: #000000;
 `;
 
 const OptionContainer = styled.div<{ $highlighted: boolean }>`

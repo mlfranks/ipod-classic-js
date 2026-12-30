@@ -107,9 +107,8 @@ export const useSettings = (): SettingsHook => {
     (colorScheme?: ColorScheme) => {
       setState((prevState) => {
         const updatedColorScheme =
-          (colorScheme ?? prevState.colorScheme === "dark")
-            ? "default"
-            : "dark";
+          colorScheme ??
+            (prevState.colorScheme === "dark" ? "default" : "dark");
 
         localStorage.setItem(COLOR_SCHEME_KEY, `${updatedColorScheme}`);
 

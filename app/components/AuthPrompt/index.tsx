@@ -12,7 +12,7 @@ const RootContainer = styled.div`
   place-content: center;
   text-align: center;
   height: 100%;
-  background: white;
+  background: var(--screen-bg);
 `;
 
 const ImageContainer = styled.div`

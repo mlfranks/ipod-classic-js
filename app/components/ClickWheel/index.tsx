@@ -115,11 +115,17 @@ const CENTER_BUTTON_SIZE = 90;
  * which can be listened to by other components.
  */
 export const ClickWheel = () => {
-  const { deviceTheme } = useSettings();
+  const { deviceTheme, colorScheme } = useSettings();
 
+  // useEffect(s) to run set methods inside some client that always mounts on startup
   useEffect(() => {
     setHighlightColor(getHighlightColor());
   }, []);
+
+  useEffect(() => {
+	document.documentElement.dataset.colorScheme = colorScheme;
+  }, [colorScheme]);
+  // end useEffect(s)
 
   const iconColor = useMemo(
     () => getTheme(deviceTheme).clickwheel.button,
