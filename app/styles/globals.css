@@ -60,3 +60,7 @@ a {
   --header-bg-bottom: #1c1c1e;
   --header-border: #38383a;
 }
+
+:root[data-color-scheme="dark"] img[src*="search_icon.svg"] {
+  filter: invert(0.88) hue-rotate(180deg);
+}

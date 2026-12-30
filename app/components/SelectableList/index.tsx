@@ -147,7 +147,7 @@ const SelectableList = ({
   return (
     <AnimatePresence>
       {loading ? (
-        <LoadingScreen backgroundColor="white" />
+        <LoadingScreen backgroundColor="var(--screen-bg)" />
       ) : options.length > 0 ? (
         <Container ref={containerRef}>
           {fullOptions.map((option, index) => {

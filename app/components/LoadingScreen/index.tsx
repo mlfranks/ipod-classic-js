@@ -16,7 +16,7 @@ const Container = styled(motion.div)<ContainerProps>`
   left: 0;
   right: 0;
   margin: auto;
-  background: ${(props) => props.$backgroundColor};
+  background: ${(props) => props.$backgroundColor || "var(--screen-bg)"};
 `;
 
 interface Props {
@@ -38,7 +38,7 @@ const LoadingScreen = ({ size, backgroundColor }: Props) => {
         <g
           strokeWidth="200"
           strokeLinecap="round"
-          stroke="#000000"
+          stroke="var(--screen-text)"
           fill="none"
           id="spinner"
         >
