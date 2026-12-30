@@ -147,14 +147,30 @@ const useSpotifyDataFetcher = () => {
     async (id: string, _inLibrary?: boolean) => {
       if (!accessToken) return;
 
-      const response = await spotifyApi<SpotifyApi.ArtistsAlbumsResponse>({
-        endpoint: `artists/${id}/albums`,
-        accessToken,
-        onTokenExpired: refreshAccessToken,
-      });
+      const loadPage = async (
+        offset = 0
+      ): Promise<SpotifyApi.AlbumObjectSimplified[]> => {
+        const response = await spotifyApi<SpotifyApi.ArtistsAlbumsResponse>({
+          endpoint: `artists/${id}/albums`,
+          params: {
+            include_groups: "album,single",
+            limit: 10,
+            offset,
+          },
+          accessToken,
+          onTokenExpired: refreshAccessToken,
+        });
 
-      const artistAlbums = new Set();
-      return response.items
+        const pageItems = response.items ?? [];
+
+        if (!response.next || pageItems.length === 0) return pageItems;
+        return [...pageItems, ...(await loadPage(offset + pageItems.length))];
+      };
+
+      const allItems = await loadPage();
+      const artistAlbums = new Set<string>();
+
+      return allItems
         .filter((album) => {
           if (artistAlbums.has(album.name)) {
             return false;
