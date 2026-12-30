@@ -384,6 +384,93 @@ export const AudioPlayerProvider = ({ children }: Props) => {
         return;
       }
 
+      if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
+        const mediaSession = navigator.mediaSession;
+        mediaSession.playbackState = state.paused ? "paused" : "playing";
+
+        const track = state.track_window?.current_track;
+        if (track && typeof MediaMetadata !== "undefined") {
+          mediaSession.metadata = new MediaMetadata({
+            title: track.name,
+            artist: track.artists.map((a) => a.name).join(", "),
+            album: track.album?.name ?? "",
+            artwork: (track.album?.images ?? []).map((img) => ({
+              src: img.url,
+              sizes:
+                img.width && img.height
+                  ? `${img.width}x${img.height}`
+                  : undefined,
+            })),
+          });
+        }
+
+        // Re-apply after SDK state updates so Spotify doesn't overwrite them
+        try {
+          mediaSession.setActionHandler("play", async () => {
+            try {
+              if (spotifyPlayer && "activateElement" in spotifyPlayer) {
+                await (
+                  spotifyPlayer as Spotify.Player & {
+                    activateElement: () => Promise<void>;
+                  }
+                ).activateElement();
+              }
+              await spotifyPlayer?.resume();
+            } catch {
+              if (accessToken && deviceId) {
+                await spotifyApi({
+                  endpoint: "me/player/play",
+                  method: "PUT",
+                  params: { device_id: deviceId },
+                  accessToken,
+                  onTokenExpired: refreshAccessToken,
+                });
+              }
+            }
+            mediaSession.playbackState = "playing";
+          });
+
+          mediaSession.setActionHandler("pause", async () => {
+            await spotifyPlayer?.pause();
+            mediaSession.playbackState = "paused";
+          });
+
+		  mediaSession.setActionHandler("nexttrack", async () => {
+            try {
+              await spotifyPlayer?.nextTrack();
+            } catch {
+              if (accessToken && deviceId) {
+                await spotifyApi({
+                  endpoint: "me/player/next",
+                  method: "POST",
+                  params: { device_id: deviceId },
+                  accessToken,
+                  onTokenExpired: refreshAccessToken,
+                });
+              }
+            }
+          });
+
+          mediaSession.setActionHandler("previoustrack", async () => {
+            try {
+              await spotifyPlayer?.previousTrack();
+            } catch {
+              if (accessToken && deviceId) {
+                await spotifyApi({
+                  endpoint: "me/player/previous",
+                  method: "POST",
+                  params: { device_id: deviceId },
+                  accessToken,
+                  onTokenExpired: refreshAccessToken,
+                });
+              }
+            }
+          });
+        } catch {
+          // Ignore unsupported Media Session actions
+        }
+      }
+
       setPlaybackInfo((prevState) => ({
         ...prevState,
         isPlaying: !state.paused,
@@ -393,7 +480,13 @@ export const AudioPlayerProvider = ({ children }: Props) => {
 
       updateNowPlayingItem();
     },
-    [updateNowPlayingItem]
+    [
+      accessToken,
+      deviceId,
+      refreshAccessToken,
+      spotifyPlayer,
+      updateNowPlayingItem,
+    ]
   );
 
   const updatePlaybackInfo = useCallback(async () => {
