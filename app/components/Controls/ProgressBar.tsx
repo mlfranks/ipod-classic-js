@@ -37,7 +37,9 @@ const Progress = styled.div.attrs<ProgressProps>((props) => ({
   position: relative;
   height: 100%;
   background: ${({ $isTransparent }) =>
-    !$isTransparent && `url("${APP_URL}/gloss-blue.svg") repeat-x`};
+    $isTransparent
+      ? "none"
+      : "linear-gradient(var(--highlight-top, rgb(60, 184, 255)) 0%, var(--highlight-bottom, rgb(52, 122, 181)) 100%)"};
   transition: width 0.1s;
 `;
 

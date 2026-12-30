@@ -62,8 +62,8 @@ const OptionContainer = styled.div<{ $highlighted: boolean }>`
     css`
       ${OptionText} {
         background: linear-gradient(
-          rgb(60, 184, 255) 0%,
-          rgb(52, 122, 181) 100%
+          var(--highlight-top, rgb(60, 184, 255)) 0%,
+          var(--highlight-bottom, rgb(52, 122, 181)) 100%
         ) !important;
         color: white !important;
         border: 3px solid #ececec;
