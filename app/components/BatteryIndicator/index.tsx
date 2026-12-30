@@ -11,6 +11,10 @@ const Container = styled.div`
   height: 12px;
   display: flex;
   align-items: center;
+
+  :root[data-battery="hide"] & {
+    display: none;
+  }
 `;
 
 const ChargeLevelContainer = styled.div`

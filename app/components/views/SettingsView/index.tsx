@@ -1,6 +1,5 @@
-import { useCallback, useMemo, useState, useEffect } from "react";
-// useState to watch localStorage to trigger re-render when Setting toggled
-// useEffect to live update MENU text
+import { useCallback, useMemo, useState } from "react";
+// useState to watch localStorage to trigger re-render when artist sort setting toggled
 import { useQueryClient } from "@tanstack/react-query";
 // clears cached Artist sort results when user toggles method in Settings
 
@@ -10,23 +9,10 @@ import { SelectableListOption } from "@/components/SelectableList";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
 import {
-  ColorScheme,
-  getColorSchemeDisplayName,
-} from "@/utils/colorScheme";
-import {
   ArtistSortMode,
   getArtistSortMode,
   setArtistSortMode,
 } from "@/utils/artistSort";
-import {
-  HighlightColor,
-  getHighlightColor,
-  setHighlightColor,
-} from "@/utils/highlightColor";
-import { 
-  MENU_LABEL_CHANGE_EVENT,
-  setMenuLabel,
-} from "@/utils/menuLabel";
 import {
   useAudioPlayer,
   useMusicKit,
@@ -43,13 +29,6 @@ const ARTIST_SORT: readonly ArtistSortMode[] = ["default", "alphabetical"];
 
 const getArtistSortLabel = (mode: ArtistSortMode) =>
   mode.charAt(0).toUpperCase() + mode.slice(1);
-
-const HIGHLIGHT_COLORS: readonly HighlightColor[] = ["blue", "red", "green"];
-
-const getHighlightLabel = (color: HighlightColor) =>
-  color.charAt(0).toUpperCase() + color.slice(1);
-
-const COLOR_SCHEMES: readonly ColorScheme[] = ["default", "dark"];
 
 const SERVICE_LABELS = {
   apple: "Apple Music",
@@ -73,8 +52,6 @@ const _SettingsView = () => {
     service,
     deviceTheme,
     setDeviceTheme,
-    colorScheme,
-    setColorScheme,
     shuffleMode,
     repeatMode,
     hapticsEnabled,
@@ -140,87 +117,6 @@ const _SettingsView = () => {
         },
       })),
     [artistSort, queryClient]
-  );
-
-  const [highlightColor, setHighlightColorState] = useState<HighlightColor>(
-    () => {
-      const initial = getHighlightColor();
-      setHighlightColor(initial);
-      return initial;
-    }
-  );
-
-  const highlightColorOptions: SelectableListOption[] = useMemo(
-    () =>
-      HIGHLIGHT_COLORS.map((color) => ({
-        type: "action",
-        isSelected: highlightColor === color,
-        label: formatCurrentLabel(
-          getHighlightLabel(color),
-          highlightColor === color
-        ),
-        onSelect: () => {
-          setHighlightColor(color);
-          setHighlightColorState(color);
-        },
-      })),
-    [highlightColor]
-  );
-
-  const colorSchemeOptions: SelectableListOption[] = useMemo(
-    () =>
-      COLOR_SCHEMES.map((mode) => ({
-        type: "action",
-        isSelected: colorScheme === mode,
-        label: formatCurrentLabel(
-          getColorSchemeDisplayName(mode),
-          colorScheme === mode
-        ),
-        onSelect: () => {
-          setColorScheme(mode);
-        },
-      })),
-    [colorScheme, setColorScheme]
-  );
-
-  const {
-    value: menuLabelInput,
-    showKeyboard: showMenuLabelKeyboard,
-  } = useKeyboardInput({
-    onEnterPress: () => {
-      setMenuLabel(menuLabelInput);
-    },
-  });
-
-  useEffect(() => {
-    if (!menuLabelInput) return;
-    window.dispatchEvent(
-      new CustomEvent(MENU_LABEL_CHANGE_EVENT, { detail: menuLabelInput })
-    );
-  }, [menuLabelInput]);
-
-  // appearance preferences container - future options can be added alongside Highlight color.
-  const visualsOptions: SelectableListOption[] = useMemo(
-    () => [
-	  {
-        type: "actionSheet",
-        label: "Color scheme",
-        listOptions: colorSchemeOptions,
-        preview: SplitScreenPreview.Settings,
-      },
-      {
-        type: "actionSheet",
-        label: "Highlight color",
-        listOptions: highlightColorOptions,
-        preview: SplitScreenPreview.Settings,
-      },
-      {
-        type: "action",
-        label: "Menu label",
-        onSelect: showMenuLabelKeyboard,
-      },
-    ],
-    [highlightColorOptions]
   );
 
   const serviceOptions: SelectableListOption[] = useMemo(
@@ -340,9 +236,9 @@ const _SettingsView = () => {
         preview: SplitScreenPreview.Theme,
       },
 	  {
-        type: "actionSheet",
+        type: "view",
         label: "Visuals",
-        listOptions: visualsOptions,
+        viewId: "visuals",
         preview: SplitScreenPreview.Settings,
       },
       {

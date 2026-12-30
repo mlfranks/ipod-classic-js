@@ -13,6 +13,7 @@ import { PlaylistView } from "./PlaylistView";
 import { PlaylistsView } from "./PlaylistsView";
 import { SearchView } from "./SearchView";
 import { SettingsView } from "./SettingsView";
+import { VisualsView } from "./VisualsView";
 import { SolitaireGameView } from "./SolitaireGameView";
 import { SongsView } from "./SongsView";
 
@@ -21,6 +22,7 @@ export const VIEW_REGISTRY = {
   music: MusicView.viewConfig,
   games: GamesView.viewConfig,
   settings: SettingsView.viewConfig,
+  visuals: VisualsView.viewConfig,
   about: AboutView.viewConfig,
   artists: ArtistsView.viewConfig,
   artist: ArtistView.viewConfig,

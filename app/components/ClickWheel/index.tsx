@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useRef, useEffect} from "react";
 // useEffect to run setHighlightColor inside a client that always mounts on startup
 import { getHighlightColor, setHighlightColor } from "@/utils/highlightColor";
+import { getShowBattery, setShowBattery } from "@/utils/batteryIcon";
 
 import styled, { css } from "styled-components";
 
@@ -120,6 +121,7 @@ export const ClickWheel = () => {
   // useEffect(s) to run set methods inside some client that always mounts on startup
   useEffect(() => {
     setHighlightColor(getHighlightColor());
+    setShowBattery(getShowBattery());
   }, []);
 
   useEffect(() => {
