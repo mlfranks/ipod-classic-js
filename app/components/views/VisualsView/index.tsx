@@ -6,7 +6,7 @@ import { defineView } from "@/components/views/defineView";
 import { SelectableList, SelectableListOption } from "@/components";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
-import { useKeyboardInput, useMenuHideView, useSettings } from "@/hooks";
+import { useKeyboardInput, useSettings } from "@/hooks";
 import { getShowBattery, setShowBattery } from "@/utils/batteryIcon";
 import {
   ColorScheme,
@@ -30,7 +30,6 @@ const formatCurrentLabel = (label: string, isCurrent: boolean) =>
   isCurrent ? `${label} (Current)` : label;
 
 const _VisualsView = () => {
-  useMenuHideView("visuals");
   const { colorScheme, setColorScheme } = useSettings();
 
   const [showBattery, setShowBatteryState] = useState<boolean>(() => {

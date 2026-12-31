@@ -4,7 +4,6 @@ import { SelectableListOption } from "@/components";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
 import { defineView } from "@/components/views/defineView";
-import { useMenuHideView } from "@/hooks";
 import {
   ShellColor,
   getShellColor,
@@ -31,7 +30,6 @@ const formatCurrentLabel = (label: string, isCurrent: boolean) =>
   isCurrent ? `${label} (Current)` : label;
 
 const _ShellColorView = () => {
-  useMenuHideView("shellColor");
 
   const [shellColor, setShellColorState] = useState<ShellColor>(
     () => {

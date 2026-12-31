@@ -4,7 +4,6 @@ import { SelectableListOption } from "@/components";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
 import { defineView } from "@/components/views/defineView";
-import { useMenuHideView } from "@/hooks";
 import {
   ButtonColor,
   getButtonColor,
@@ -32,7 +31,6 @@ const formatCurrentLabel = (label: string, isCurrent: boolean) =>
   isCurrent ? `${label} (Current)` : label;
 
 const _ButtonColorView = () => {
-  useMenuHideView("buttonColor");
 
   const [buttonColor, setButtonColorState] = useState<ButtonColor>(
     () => {

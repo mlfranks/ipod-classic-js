@@ -4,7 +4,6 @@ import { SelectableListOption } from "@/components";
 import SelectableListView from "@/components/SelectableListView";
 import { SplitScreenPreview } from "@/components/previews";
 import { defineView } from "@/components/views/defineView";
-import { useMenuHideView } from "@/hooks";
 import {
   HighlightColor,
   getHighlightColor,
@@ -20,7 +19,6 @@ const formatCurrentLabel = (label: string, isCurrent: boolean) =>
   isCurrent ? `${label} (Current)` : label;
 
 const _HighlightColorView = () => {
-  useMenuHideView("highlightColor");
 
   const [highlightColor, setHighlightColorState] = useState<HighlightColor>(
     () => {
