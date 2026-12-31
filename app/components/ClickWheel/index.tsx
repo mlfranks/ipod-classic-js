@@ -106,9 +106,10 @@ const CenterButton = styled.div<CenterButtonProps>`
     :root[data-center-button="shell"][data-shell-color] & {
       background: linear-gradient(
         180deg,
-        var(--center-top, var(--shell-top)) 0%,
-        var(--center-bottom, var(--shell-bottom)) 100%
+        var(--center-bottom, var(--shell-bottom)) 0%,
+        var(--center-top, var(--shell-top)) 100%
       );
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
     }
     box-shadow: ${getTheme($deviceTheme).clickwheel.centerButton.boxShadow} 0px
       1em 3em inset;
