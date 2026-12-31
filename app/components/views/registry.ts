@@ -19,6 +19,7 @@ import { SongsView } from "./SongsView";
 import { HighlightColorView } from "./HighlightColorView";
 import { ShellColorView } from "./ShellColorView";
 import { ButtonColorView } from "./ButtonColorView";
+import { WheelColorView } from "./WheelColorView";
 
 export const VIEW_REGISTRY = {
   home: HomeView.viewConfig,
@@ -42,6 +43,7 @@ export const VIEW_REGISTRY = {
   highlightColor: HighlightColorView.viewConfig,
   shellColor: ShellColorView.viewConfig,
   buttonColor: ButtonColorView.viewConfig,
+  wheelColor: WheelColorView.viewConfig,
 } as const;
 
 export type ViewId = keyof typeof VIEW_REGISTRY;

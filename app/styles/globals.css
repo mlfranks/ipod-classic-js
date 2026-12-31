@@ -203,3 +203,49 @@ img[src*="react_logo.svg"] {
   --center-top: var(--nano-red-top);
   --center-bottom: var(--nano-red-bottom);
 }
+
+:root[data-wheel-color="white"] {
+  --wheel-bg: #FFFFFF;
+  --wheel-outline: #b9b9b9;
+  --wheel-icon: #AFAFAF;
+}
+:root[data-wheel-color="black"] {
+  --wheel-bg: #2a2a2a;
+  --wheel-outline: #1a1a1a;
+  --wheel-icon: #FFFFFF;
+}
+:root[data-wheel-color="purple"] {
+  --wheel-bg: #946cbd;
+  --wheel-outline: #614180;
+  --wheel-icon: #FFFFFF;
+}
+:root[data-wheel-color="blue"] {
+  --wheel-bg: #47a6da;
+  --wheel-outline: #296d93;
+  --wheel-icon: #FFFFFF;
+}
+:root[data-wheel-color="green"] {
+  --wheel-bg: #74d141;
+  --wheel-outline: #4b872b;
+  --wheel-icon: #FFFFFF;
+}
+:root[data-wheel-color="yellow"] {
+  --wheel-bg: #e8cd52;
+  --wheel-outline: #a89124;
+  --wheel-icon: #333333;
+}
+:root[data-wheel-color="orange"] {
+  --wheel-bg: #ee9042;
+  --wheel-outline: #a95c1d;
+  --wheel-icon: #FFFFFF;
+}
+:root[data-wheel-color="pink"] {
+  --wheel-bg: #d67197;
+  --wheel-outline: #9c395e;
+  --wheel-icon: #FFFFFF;
+}
+:root[data-wheel-color="red"] {
+  --wheel-bg: #de2029;
+  --wheel-outline: #871e22;
+  --wheel-icon: #FFFFFF;
+}

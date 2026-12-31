@@ -4,6 +4,7 @@ import { getHighlightColor, setHighlightColor } from "@/utils/highlightColor";
 import { getShowBattery, setShowBattery } from "@/utils/batteryIcon";
 import { getShellColor, setShellColor } from "@/utils/shellColor";
 import { getButtonColor, setButtonColor } from "@/utils/buttonColor";
+import { getWheelColor, setWheelColor } from "@/utils/wheelColor";
 
 import styled, { css } from "styled-components";
 
@@ -66,6 +67,10 @@ const RootContainer = styled(motion.div)<RootContainerProps>`
     width: ${size}px;
     height: ${size}px;
     background-color: ${getTheme($deviceTheme).clickwheel.background};
+    :root[data-wheel-color] & {
+      background: var(--wheel-bg);
+      border-color: var(--wheel-outline);
+    }
     border: 1px solid ${getTheme($deviceTheme).clickwheel.centerButton.outline};
 
     ${Screen.XS.MediaQuery} {
@@ -101,6 +106,9 @@ const CenterButton = styled.div<CenterButtonProps>`
     width: ${size}px;
     height: ${size}px;
     border: 1px solid ${getTheme($deviceTheme).clickwheel.centerButton.outline};
+    :root[data-wheel-color] & {
+      border-color: var(--wheel-outline);
+    }
     background: ${getTheme($deviceTheme).clickwheel.centerButton.background};
     :root[data-center-button]:not([data-center-button="shell"]) &,
     :root[data-center-button="shell"][data-shell-color] & {
@@ -140,6 +148,7 @@ export const ClickWheel = () => {
     setWheelSize(getWheelSize());
     setShellColor(getShellColor());
     setButtonColor(getButtonColor());
+    setWheelColor(getWheelColor());
   }, []);
 
   useEffect(() => {
@@ -147,10 +156,7 @@ export const ClickWheel = () => {
   }, [colorScheme]);
   // end useEffect(s)
 
-  const iconColor = useMemo(
-    () => getTheme(deviceTheme).clickwheel.button,
-    [deviceTheme]
-  );
+  const iconColor = `var(--wheel-icon, ${getTheme(deviceTheme).clickwheel.button})`;
 
   const rootContainerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLDivElement>(null);

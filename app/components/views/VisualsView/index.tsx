@@ -153,6 +153,12 @@ const _VisualsView = () => {
         preview: SplitScreenPreview.Settings,
       },
       {
+        type: "view",
+        label: "Wheel color",
+        viewId: "wheelColor",
+        preview: SplitScreenPreview.Settings,
+      },
+      {
         type: "actionSheet",
         label: "Wheel size",
         listOptions: wheelSizeOptions,
