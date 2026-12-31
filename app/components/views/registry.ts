@@ -16,6 +16,7 @@ import { SettingsView } from "./SettingsView";
 import { VisualsView } from "./VisualsView";
 import { SolitaireGameView } from "./SolitaireGameView";
 import { SongsView } from "./SongsView";
+import { HighlightColorView } from "./HighlightColorView";
 
 export const VIEW_REGISTRY = {
   home: HomeView.viewConfig,
@@ -36,6 +37,7 @@ export const VIEW_REGISTRY = {
   brickGame: BrickGameView.viewConfig,
   solitaireGame: SolitaireGameView.viewConfig,
   coverFlow: CoverFlowView.viewConfig,
+  highlightColor: HighlightColorView.viewConfig,
 } as const;
 
 export type ViewId = keyof typeof VIEW_REGISTRY;

@@ -12,18 +12,9 @@ import {
   ColorScheme,
   getColorSchemeDisplayName,
 } from "@/utils/colorScheme";
-import {
-  HighlightColor,
-  getHighlightColor,
-  setHighlightColor,
-} from "@/utils/highlightColor";
 import { MENU_LABEL_CHANGE_EVENT, setMenuLabel } from "@/utils/menuLabel";
 
 const COLOR_SCHEMES: readonly ColorScheme[] = ["default", "dark"];
-const HIGHLIGHT_COLORS: readonly HighlightColor[] = ["blue", "red", "green"];
-
-const getHighlightLabel = (color: HighlightColor) =>
-  color.charAt(0).toUpperCase() + color.slice(1);
 
 const formatCurrentLabel = (label: string, isCurrent: boolean) =>
   isCurrent ? `${label} (Current)` : label;
@@ -31,14 +22,6 @@ const formatCurrentLabel = (label: string, isCurrent: boolean) =>
 const _VisualsView = () => {
   useMenuHideView("visuals");
   const { colorScheme, setColorScheme } = useSettings();
-
-  const [highlightColor, setHighlightColorState] = useState<HighlightColor>(
-    () => {
-      const initial = getHighlightColor();
-      setHighlightColor(initial);
-      return initial;
-    }
-  );
 
   const [showBattery, setShowBatteryState] = useState<boolean>(() => {
     const initial = getShowBattery();
@@ -78,23 +61,6 @@ const _VisualsView = () => {
     [colorScheme, setColorScheme]
   );
 
-  const highlightColorOptions: SelectableListOption[] = useMemo(
-    () =>
-      HIGHLIGHT_COLORS.map((color) => ({
-        type: "action",
-        isSelected: highlightColor === color,
-        label: formatCurrentLabel(
-          getHighlightLabel(color),
-          highlightColor === color
-        ),
-        onSelect: () => {
-          setHighlightColor(color);
-          setHighlightColorState(color);
-        },
-      })),
-    [highlightColor]
-  );
-
   const batteryOptions: SelectableListOption[] = useMemo(
     () => [
       {
@@ -119,7 +85,7 @@ const _VisualsView = () => {
     [showBattery]
   );
 
-  // appearance preferences container - future options can be added alongside Highlight color.
+  // appearance preferences container - future options can be added alongside current.
   const options: SelectableListOption[] = useMemo(
     () => [
       {
@@ -135,9 +101,9 @@ const _VisualsView = () => {
         preview: SplitScreenPreview.Settings,
       },
       {
-        type: "actionSheet",
+        type: "view",
         label: "Highlight color",
-        listOptions: highlightColorOptions,
+        viewId: "highlightColor",
         preview: SplitScreenPreview.Settings,
       },
       {
@@ -149,7 +115,6 @@ const _VisualsView = () => {
     [
       batteryOptions,
       colorSchemeOptions,
-      highlightColorOptions,
       showMenuLabelKeyboard,
     ]
   );
