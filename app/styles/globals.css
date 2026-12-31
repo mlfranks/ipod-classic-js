@@ -96,3 +96,15 @@ img[src*="react_logo.svg"] {
   -webkit-mask: url("/ipod/react_logo.svg") center / contain no-repeat;
   mask: url("/ipod/react_logo.svg") center / contain no-repeat;
 }
+
+:root {
+  --wheel-scale: 1;
+}
+
+:root[data-wheel-size="small"] {
+  --wheel-scale: 0.88;
+}
+
+:root[data-wheel-size="large"] {
+  --wheel-scale: 1.12;
+}

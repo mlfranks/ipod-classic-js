@@ -39,6 +39,7 @@ import {
   VELOCITY_TIMEOUT_MS,
 } from "./constants";
 import { ScrollDirection } from "./sharedTypes";
+import { getWheelSize, setWheelSize } from "@/utils/wheelSize";
 
 type RootContainerProps = {
   $deviceTheme: DeviceThemeName;
@@ -55,6 +56,9 @@ const RootContainer = styled(motion.div)<RootContainerProps>`
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+
+  transform: scale(var(--wheel-scale, 1));
+  transform-origin: center;
 
   ${({ size = 220, $deviceTheme }) => css`
     width: ${size}px;
@@ -122,6 +126,7 @@ export const ClickWheel = () => {
   useEffect(() => {
     setHighlightColor(getHighlightColor());
     setShowBattery(getShowBattery());
+    setWheelSize(getWheelSize());
   }, []);
 
   useEffect(() => {

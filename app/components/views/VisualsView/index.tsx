@@ -12,7 +12,17 @@ import {
   ColorScheme,
   getColorSchemeDisplayName,
 } from "@/utils/colorScheme";
+import {
+  WheelSize,
+  getWheelSize,
+  setWheelSize,
+} from "@/utils/wheelSize";
 import { MENU_LABEL_CHANGE_EVENT, setMenuLabel } from "@/utils/menuLabel";
+
+const WHEEL_SIZES: readonly WheelSize[] = ["small", "default", "large"];
+
+const getWheelSizeLabel = (size: WheelSize) =>
+  size.charAt(0).toUpperCase() + size.slice(1);
 
 const COLOR_SCHEMES: readonly ColorScheme[] = ["default", "dark"];
 
@@ -85,6 +95,26 @@ const _VisualsView = () => {
     [showBattery]
   );
 
+  const [wheelSize, setWheelSizeState] = useState<WheelSize>(() => {
+    const initial = getWheelSize();
+    setWheelSize(initial);
+    return initial;
+  });
+
+  const wheelSizeOptions: SelectableListOption[] = useMemo(
+    () =>
+      WHEEL_SIZES.map((size) => ({
+        type: "action",
+        isSelected: wheelSize === size,
+        label: formatCurrentLabel(getWheelSizeLabel(size), wheelSize === size),
+        onSelect: () => {
+          setWheelSize(size);
+          setWheelSizeState(size);
+        },
+      })),
+    [wheelSize]
+  );
+
   // appearance preferences container - future options can be added alongside current.
   const options: SelectableListOption[] = useMemo(
     () => [
@@ -110,6 +140,12 @@ const _VisualsView = () => {
         type: "action",
         label: "Menu label",
         onSelect: showMenuLabelKeyboard,
+      },
+      {
+        type: "actionSheet",
+        label: "Wheel size",
+        listOptions: wheelSizeOptions,
+        preview: SplitScreenPreview.Settings,
       },
     ],
     [
