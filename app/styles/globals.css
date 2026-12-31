@@ -108,3 +108,98 @@ img[src*="react_logo.svg"] {
 :root[data-wheel-size="large"] {
   --wheel-scale: 1.12;
 }
+
+:root {
+  --nano-silver-top: #e3e3e3;
+  --nano-silver-bottom: #d6d6d6;
+  --nano-black-top: #7d7c7d;
+  --nano-black-bottom: #1e1e1e;
+  --nano-purple-top: #a77bd1;
+  --nano-purple-bottom: #73489e;
+  --nano-blue-top: #5cb8e6;
+  --nano-blue-bottom: #2684b8;
+  --nano-green-top: #8cd45b;
+  --nano-green-bottom: #55a629;
+  --nano-yellow-top: #f7e159;
+  --nano-yellow-bottom: #d9b81e;
+  --nano-orange-top: #f79d42;
+  --nano-orange-bottom: #d96d14;
+  --nano-pink-top: #f28cb1;
+  --nano-pink-bottom: #cc5280;
+  --nano-red-top: #de3e44;
+  --nano-red-bottom: #a3181d;
+}
+
+:root[data-shell-color="silver"] {
+  --shell-top: var(--nano-silver-top);
+  --shell-bottom: var(--nano-silver-bottom);
+}
+:root[data-shell-color="black"] {
+  --shell-top: var(--nano-black-top);
+  --shell-bottom: var(--nano-black-bottom);
+}
+:root[data-shell-color="purple"] {
+  --shell-top: var(--nano-purple-top);
+  --shell-bottom: var(--nano-purple-bottom);
+}
+:root[data-shell-color="blue"] {
+  --shell-top: var(--nano-blue-top);
+  --shell-bottom: var(--nano-blue-bottom);
+}
+:root[data-shell-color="green"] {
+  --shell-top: var(--nano-green-top);
+  --shell-bottom: var(--nano-green-bottom);
+}
+:root[data-shell-color="yellow"] {
+  --shell-top: var(--nano-yellow-top);
+  --shell-bottom: var(--nano-yellow-bottom);
+}
+:root[data-shell-color="orange"] {
+  --shell-top: var(--nano-orange-top);
+  --shell-bottom: var(--nano-orange-bottom);
+}
+:root[data-shell-color="pink"] {
+  --shell-top: var(--nano-pink-top);
+  --shell-bottom: var(--nano-pink-bottom);
+}
+:root[data-shell-color="red"] {
+  --shell-top: var(--nano-red-top);
+  --shell-bottom: var(--nano-red-bottom);
+}
+
+:root[data-center-button="silver"] {
+  --center-top: var(--nano-silver-top);
+  --center-bottom: var(--nano-silver-bottom);
+}
+:root[data-center-button="black"] {
+  --center-top: var(--nano-black-top);
+  --center-bottom: var(--nano-black-bottom);
+}
+:root[data-center-button="purple"] {
+  --center-top: var(--nano-purple-top);
+  --center-bottom: var(--nano-purple-bottom);
+}
+:root[data-center-button="blue"] {
+  --center-top: var(--nano-blue-top);
+  --center-bottom: var(--nano-blue-bottom);
+}
+:root[data-center-button="green"] {
+  --center-top: var(--nano-green-top);
+  --center-bottom: var(--nano-green-bottom);
+}
+:root[data-center-button="yellow"] {
+  --center-top: var(--nano-yellow-top);
+  --center-bottom: var(--nano-yellow-bottom);
+}
+:root[data-center-button="orange"] {
+  --center-top: var(--nano-orange-top);
+  --center-bottom: var(--nano-orange-bottom);
+}
+:root[data-center-button="pink"] {
+  --center-top: var(--nano-pink-top);
+  --center-bottom: var(--nano-pink-bottom);
+}
+:root[data-center-button="red"] {
+  --center-top: var(--nano-red-top);
+  --center-bottom: var(--nano-red-bottom);
+}

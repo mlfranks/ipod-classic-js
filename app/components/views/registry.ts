@@ -17,6 +17,8 @@ import { VisualsView } from "./VisualsView";
 import { SolitaireGameView } from "./SolitaireGameView";
 import { SongsView } from "./SongsView";
 import { HighlightColorView } from "./HighlightColorView";
+import { ShellColorView } from "./ShellColorView";
+import { ButtonColorView } from "./ButtonColorView";
 
 export const VIEW_REGISTRY = {
   home: HomeView.viewConfig,
@@ -38,6 +40,8 @@ export const VIEW_REGISTRY = {
   solitaireGame: SolitaireGameView.viewConfig,
   coverFlow: CoverFlowView.viewConfig,
   highlightColor: HighlightColorView.viewConfig,
+  shellColor: ShellColorView.viewConfig,
+  buttonColor: ButtonColorView.viewConfig,
 } as const;
 
 export type ViewId = keyof typeof VIEW_REGISTRY;

@@ -2,6 +2,8 @@ import React, { useCallback, useMemo, useRef, useEffect} from "react";
 // useEffect to run setHighlightColor inside a client that always mounts on startup
 import { getHighlightColor, setHighlightColor } from "@/utils/highlightColor";
 import { getShowBattery, setShowBattery } from "@/utils/batteryIcon";
+import { getShellColor, setShellColor } from "@/utils/shellColor";
+import { getButtonColor, setButtonColor } from "@/utils/buttonColor";
 
 import styled, { css } from "styled-components";
 
@@ -100,6 +102,14 @@ const CenterButton = styled.div<CenterButtonProps>`
     height: ${size}px;
     border: 1px solid ${getTheme($deviceTheme).clickwheel.centerButton.outline};
     background: ${getTheme($deviceTheme).clickwheel.centerButton.background};
+    :root[data-center-button]:not([data-center-button="shell"]) &,
+    :root[data-center-button="shell"][data-shell-color] & {
+      background: linear-gradient(
+        180deg,
+        var(--center-top, var(--shell-top)) 0%,
+        var(--center-bottom, var(--shell-bottom)) 100%
+      );
+    }
     box-shadow: ${getTheme($deviceTheme).clickwheel.centerButton.boxShadow} 0px
       1em 3em inset;
   `}
@@ -127,6 +137,8 @@ export const ClickWheel = () => {
     setHighlightColor(getHighlightColor());
     setShowBattery(getShowBattery());
     setWheelSize(getWheelSize());
+    setShellColor(getShellColor());
+    setButtonColor(getButtonColor());
   }, []);
 
   useEffect(() => {

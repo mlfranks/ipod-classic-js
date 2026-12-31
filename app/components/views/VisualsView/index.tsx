@@ -125,6 +125,12 @@ const _VisualsView = () => {
         preview: SplitScreenPreview.Settings,
       },
       {
+        type: "view",
+        label: "Button color",
+        viewId: "buttonColor",
+        preview: SplitScreenPreview.Settings,
+      },
+      {
         type: "actionSheet",
         label: "Color scheme",
         listOptions: colorSchemeOptions,
@@ -140,6 +146,12 @@ const _VisualsView = () => {
         type: "action",
         label: "Menu label",
         onSelect: showMenuLabelKeyboard,
+      },
+      {
+        type: "view",
+        label: "Shell color",
+        viewId: "shellColor",
+        preview: SplitScreenPreview.Settings,
       },
       {
         type: "actionSheet",
