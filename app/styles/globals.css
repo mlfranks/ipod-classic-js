@@ -68,7 +68,8 @@ a {
 /* use SVG's silhouette as CSS mask over a gradient background to colour it */
 img[src*="play.svg"],
 img[src*="pause.svg"],
-img[src*="scrubber.svg"] {
+img[src*="scrubber.svg"],
+img[src*="react_logo.svg"] {
   background: linear-gradient(
     var(--highlight-top, rgb(60, 184, 255)) 0%,
     var(--highlight-bottom, rgb(52, 122, 181)) 100%
@@ -89,4 +90,9 @@ img[src*="play.svg"] {
 img[src*="pause.svg"] {
   -webkit-mask: url("/ipod/pause.svg") center / contain no-repeat;
   mask: url("/ipod/pause.svg") center / contain no-repeat;
+}
+
+img[src*="react_logo.svg"] {
+  -webkit-mask: url("/ipod/react_logo.svg") center / contain no-repeat;
+  mask: url("/ipod/react_logo.svg") center / contain no-repeat;
 }
